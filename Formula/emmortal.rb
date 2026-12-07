@@ -1,25 +1,24 @@
 class Emmortal < Formula
   desc "Cultivation-themed English learning game for the terminal"
   homepage "https://github.com/dungntk309/emmortal"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
-    on_arm do
-      url "https://github.com/dungntk309/emmortal/releases/download/v0.1.0/emmortal-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "99d747c9af3a9348903a3151c3507552a640057dd7551c79230ac87bf916e4d1"
-    end
-    on_intel do
-      url "https://github.com/dungntk309/emmortal/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "93489feba63aebbef16dd4cb88d90aca87b1081bb0dc94cd9b2d8a84654a5c94"
-      depends_on "rust" => :build
-    end
+    url "https://github.com/dungntk309/emmortal/releases/download/v0.2.0/emmortal-0.2.0-universal-apple-darwin.tar.gz"
+    sha256 "c62ec92fd9455f822540643118a60cfb39f8bd665ca792ecf89edd0e5531b930"
   end
 
   on_linux do
-    url "https://github.com/dungntk309/emmortal/archive/refs/tags/v0.1.0.tar.gz"
-    sha256 "93489feba63aebbef16dd4cb88d90aca87b1081bb0dc94cd9b2d8a84654a5c94"
-    depends_on "rust" => :build
+    on_intel do
+      url "https://github.com/dungntk309/emmortal/releases/download/v0.2.0/emmortal-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e1c52da61ec77b7428bfddba78f8a49d8a65c3ac0588ab2d78f4d1ac802c2a4d"
+    end
+    on_arm do
+      url "https://github.com/dungntk309/emmortal/archive/refs/tags/v0.2.0.tar.gz"
+      sha256 "e013147792a1997296b39833f86149af79e6b3bd15888a68c437638e2b37992f"
+      depends_on "rust" => :build
+    end
   end
 
   def install
@@ -31,6 +30,6 @@ class Emmortal < Formula
   end
 
   test do
-    assert_match "emmortal import", shell_output("#{bin}/emmortal --help")
+    assert_match "emmortal #{version}", shell_output("#{bin}/emmortal --version")
   end
 end
